@@ -212,5 +212,16 @@
   <p><a href="#top">Back to top ↑</a></p>
 </footer>
 
+<a href="#top" class="to-top" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 8h4v6h6v-6h4z" fill="currentColor"/></svg>
+</a>
+<script>
+  (function(){
+    var b=document.getElementById('toTop');
+    function t(){b.classList.toggle('show',window.scrollY>400)}
+    window.addEventListener('scroll',t,{passive:true});t();
+  })();
+</script>
+
 </body>
 </html>

@@ -205,3 +205,16 @@ footer strong{color:var(--text);letter-spacing:.14em;text-transform:uppercase}
   padding:.4rem 1rem;font-size:.95rem;
 }
 .chips li:hover{border-color:var(--accent)}
+
+/* Back-to-top button */
+.to-top{
+  position:fixed;right:1rem;bottom:1rem;z-index:30;
+  width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--accent);color:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.5);
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .25s,transform .25s,visibility .25s,background .2s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--accent-2);text-decoration:none}
