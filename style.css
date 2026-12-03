@@ -199,12 +199,9 @@ footer strong{color:var(--text);letter-spacing:.14em;text-transform:uppercase}
 .members li:hover .avatar{border-color:var(--accent)}
 
 /* Influences */
-.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2rem}
-.chips li{
-  background:var(--card);border:1px solid var(--line);border-radius:999px;
-  padding:.4rem 1rem;font-size:.95rem;
-}
-.chips li:hover{border-color:var(--accent)}
+.chips{list-style:disc;margin:0 0 2rem 1.3rem;color:#cfcfd6}
+.chips li{padding:.1rem 0;font-size:1rem}
+.chips li::marker{color:var(--accent-2)}
 
 /* Back-to-top button */
 .to-top{
