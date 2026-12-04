@@ -276,3 +276,7 @@ footer strong{color:var(--text);letter-spacing:.14em;text-transform:uppercase}
 .plist li.on{color:#fff;background:#1b1b22;box-shadow:inset 3px 0 0 var(--accent)}
 .plist li.missing::after{content:"file not found in media folder";margin-left:auto;color:var(--muted);font-size:.8rem}
 .plist li.bonus::before{content:"+";color:var(--muted)}
+
+.player-title{display:flex;align-items:center;gap:.9rem;margin-top:2.2rem}
+.player-title img{width:64px;height:64px;border-radius:8px;border:1px solid var(--line);object-fit:cover;background:var(--card)}
+.player-title h3{margin:0}
