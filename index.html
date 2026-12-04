@@ -172,15 +172,65 @@
 
     </div>
 
-    <h3 style="margin-top:2.2rem">Play the music</h3>
-    <p class="note" style="margin-top:0">Play the songs right here. Use the playlist button in the player to pick a song.</p>
-    <div class="player">
-      <div class="frame">
-        <iframe title="Return to Reason – YouTube Music player"
-          src="https://www.youtube-nocookie.com/embed/videoseries?list=UUtP9kJzH9YrgtR5Cx7Uv4Qg"
-          loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    <h3 style="margin-top:2.2rem">Play Times Are Changing</h3>
+    <div class="player" id="player">
+      <div class="now">
+        <button class="pbtn" id="prev" aria-label="Previous track">⏮</button>
+        <button class="pbtn big" id="play" aria-label="Play">▶</button>
+        <button class="pbtn" id="next" aria-label="Next track">⏭</button>
+        <div class="np"><strong id="npTitle">Remain Inside</strong><small>Return to Reason · Times Are Changing</small></div>
       </div>
+      <div class="bar">
+        <span id="cur">0:00</span>
+        <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+        <span id="dur">0:00</span>
+      </div>
+      <ol class="plist" id="plist"></ol>
+      <audio id="audio" preload="none"></audio>
     </div>
+    <script>
+    /* Songs are played from the "media" folder next to index.html.
+       Change the file names below if yours are named differently. */
+    (function(){
+      var tracks=[
+        {title:'Remain Inside',  file:'media/01 Remain Inside.mp3'},
+        {title:'Mighty Warrior', file:'media/02 Mighty Warrior.mp3'},
+        {title:'Hold My Hand',   file:'media/03 Hold My Hand.mp3'},
+        {title:'My Dear Sister', file:'media/04 My Dear Sister.mp3'},
+        {title:'Wide Open',      file:'media/05 Wide Open.mp3'},
+        {title:'Surrender Your Love (bonus track)', file:'media/Surrender your love.mp3', bonus:true}
+      ];
+      var a=document.getElementById('audio'),list=document.getElementById('plist'),
+          play=document.getElementById('play'),seek=document.getElementById('seek'),
+          cur=document.getElementById('cur'),dur=document.getElementById('dur'),
+          title=document.getElementById('npTitle'),i=0,items=[];
+      function fmt(t){if(!isFinite(t))return '0:00';var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s}
+      tracks.forEach(function(t,n){
+        var li=document.createElement('li');li.textContent=t.title;if(t.bonus)li.classList.add('bonus');
+        li.tabIndex=0;li.onclick=function(){load(n,true)};
+        li.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load(n,true)}};
+        list.appendChild(li);items.push(li);
+      });
+      function load(n,go){
+        i=(n+tracks.length)%tracks.length;
+        a.src=encodeURI(tracks[i].file);title.textContent=tracks[i].title;
+        items.forEach(function(li,k){li.classList.toggle('on',k===i);li.classList.remove('missing')});
+        seek.value=0;cur.textContent='0:00';dur.textContent='0:00';
+        if(go)a.play().catch(function(){});
+      }
+      play.onclick=function(){ if(!a.getAttribute("src"))load(0,true); else if(a.paused)a.play().catch(function(){}); else a.pause(); };
+      document.getElementById('next').onclick=function(){load(i+1,!a.paused||!a.getAttribute('src'))};
+      document.getElementById('prev').onclick=function(){ if(a.currentTime>3){a.currentTime=0}else{load(i-1,!a.paused)} };
+      a.onplay=function(){play.textContent='⏸';play.setAttribute('aria-label','Pause')};
+      a.onpause=function(){play.textContent='▶';play.setAttribute('aria-label','Play')};
+      a.onended=function(){load(i+1,true)};
+      a.onloadedmetadata=function(){dur.textContent=fmt(a.duration)};
+      a.ontimeupdate=function(){cur.textContent=fmt(a.currentTime);if(a.duration)seek.value=a.currentTime/a.duration*100};
+      a.onerror=function(){items[i].classList.add('missing')};
+      seek.oninput=function(){if(a.duration)a.currentTime=seek.value/100*a.duration};
+      items[0].classList.add('on');
+    })();
+    </script>
   </div>
 </section>
 
