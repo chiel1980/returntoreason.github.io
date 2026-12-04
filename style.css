@@ -250,3 +250,9 @@ footer strong{color:var(--text);letter-spacing:.14em;text-transform:uppercase}
 @media (max-width:620px){
   .releases{grid-template-columns:1fr}
 }
+
+/* Embedded music player */
+.player{max-width:660px;margin-top:1rem}
+.player{max-width:760px}
+.player .frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
