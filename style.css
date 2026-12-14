@@ -280,3 +280,8 @@ footer strong{color:var(--text);letter-spacing:.14em;text-transform:uppercase}
 .player-title{display:flex;align-items:center;gap:.9rem;margin-top:2.2rem}
 .player-title img{width:64px;height:64px;border-radius:8px;border:1px solid var(--line);object-fit:cover;background:var(--card)}
 .player-title h3{margin:0}
+
+.logo{margin:0;font-size:inherit;font-weight:inherit;line-height:0}
+.logo-text{line-height:1.05}
+
+h3.spaced{margin-top:2rem}

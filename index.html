@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -17,9 +17,11 @@
   Put the band logo at images/logo.png (transparent PNG works best).
   Until that file exists, a text wordmark is shown instead. -->
 <header class="site-header" id="top">
-  <img class="logo-img" src="images/logo.png" alt="Return to Reason logo"
-       onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-  <div class="logo-text" style="display:none">Return <span>to</span> Reason</div>
+  <h1 class="logo">
+    <img class="logo-img" src="images/logo.png" alt="Return to Reason"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="logo-text" style="display:none">Return <span>to</span> Reason</span>
+  </h1>
   <p class="tagline">Metalcore · Amsterdam</p>
 </header>
 
@@ -71,7 +73,7 @@
       <li><strong>Remy</strong><span class="avatar"><img src="images/remy.jpg" alt="Remy" loading="lazy" onerror="this.remove()"></span><small>Drums</small></li>
     </ul>
 
-    <h3 style="margin-top:2rem">The end</h3>
+    <h3 class="spaced">The end</h3>
     <p>The band called it a day in 2008. Their music and EP <em>Times Are Changing</em> live on in the streaming catalogue and on CD.</p>
   </div>
 </section>
@@ -178,9 +180,9 @@
     </div>
     <div class="player" id="player">
       <div class="now">
-        <button class="pbtn" id="prev" aria-label="Previous track">⏮</button>
-        <button class="pbtn big" id="play" aria-label="Play">▶</button>
-        <button class="pbtn" id="next" aria-label="Next track">⏭</button>
+        <button type="button" class="pbtn" id="prev" aria-label="Previous track">⏮</button>
+        <button type="button" class="pbtn big" id="play" aria-label="Play">▶</button>
+        <button type="button" class="pbtn" id="next" aria-label="Next track">⏭</button>
         <div class="np"><strong id="npTitle">Remain Inside</strong><small>Return to Reason · Times Are Changing</small></div>
       </div>
       <div class="bar">
